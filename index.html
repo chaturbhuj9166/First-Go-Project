@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h1>FIRST GO PROJUCT</h1>
+    <div>
+       <p class="count"></p>
+        <button id="btn1">+</button>
+        <button id="btn2">-</button>
+
+    </div>
+
+   <script>
+const countEl = document.querySelector(".count");
+
+async function loadCount() {
+    const res = await fetch("/count");
+    countEl.textContent = await res.text();
+}
+
+document.getElementById("btn1").addEventListener("click", async () => {
+    await fetch("/increment");
+    loadCount();
+});
+
+document.getElementById("btn2").addEventListener("click", async () => {
+    await fetch("/decrement");
+   
+    loadCount();
+});
+
+loadCount();
+</script>
+</body>
+</html>
